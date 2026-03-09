@@ -1,16 +1,65 @@
-# UserRegistration
+# User Registration Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.5.
+This folder contains a **Angular 20** single-page application that lets users register and manage their profile. It communicates with the backend API hosted in the sibling `backend-api` directory.
 
-## Development server
+## High-Level Workflow
 
-To start a local development server, run:
+1. User enters information on the registration form.
+2. Frontend sends requests to the API (`/api/users`, `/api/countries`, `/api/states`).
+3. API persists data and returns JSON responses used to update the UI.
+4. Components are located under `src/app` and use Angular services to make HTTP calls.
+
+## Prerequisites & Setup
+
+- **Node.js 18+** (check with `node --version`).
+- **npm 10+** or **yarn**.
 
 ```bash
-ng serve
+cd user-registration
+npm install          # or yarn install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Edit the API base URL in `src/environments/environment.ts` (and the `prod` equivalent):
+
+```ts
+export const environment = {
+  production: false,
+  apiUrl: 'https://localhost:5001/api'
+};
+```
+
+Ensure CORS is enabled on the backend to allow requests from `http://localhost:4200`.
+
+
+## Running the App Locally
+
+Start the development server:
+
+```bash
+npm start            # shortcut for ng serve --open
+```
+
+- By default the app listens on `http://localhost:4200/`.
+- The page auto-reloads on file changes and shows build errors in the console.
+
+### Common CLI Commands
+
+Below are some useful Angular CLI commands used during development.
+
+```bash
+ng serve                # run dev server
+ng build --watch        # compile without serving
+ng lint                 # run linter (if configured)
+ng test                 # run unit tests with Karma
+ng e2e                  # run end-to-end tests
+```
+
+You can also scaffold new features:
+
+```bash
+ng generate component my-component
+ng generate service api/users
+```
 
 ## Code scaffolding
 
@@ -26,23 +75,35 @@ For a complete list of available schematics (such as `components`, `directives`,
 ng generate --help
 ```
 
-## Building
+## Production Build
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Create an optimized build for deployment:
 
 ```bash
-ng test
+npm run build          # alias for ng build --configuration=production
 ```
+
+Artifacts are placed in `dist/user-registration/`. Serve them with any static HTTP server (e.g. Nginx, Apache) or integrate into a larger CI/CD pipeline.
+
+> Remember to configure the API URL in `environment.prod.ts` for your production backend.
+
+## Testing
+
+### Unit Tests
+
+```bash
+npm run test           # ng test
+```
+
+Karma and Jasmine are used by default; results appear in the console and a browser window.
+
+### End-to-End (E2E) Tests
+
+```bash
+npm run e2e            # ng e2e
+```
+
+No e2e framework is configured by default—add Protractor, Cypress, or Playwright if required.
 
 ## Running end-to-end tests
 
@@ -56,4 +117,10 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 ## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Angular Official Docs](https://angular.io/docs) – comprehensive guide on components, modules, and deployment.
+- [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) – details on commands and schematics.
+- [RxJS Documentation](https://rxjs.dev/) – used extensively for HTTP observables and reactive programming.
+
+---
+
+*This README supplements the auto-generated Angular CLI README by providing context on architecture and backend integration.*
